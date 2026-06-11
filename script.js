@@ -81,6 +81,16 @@ function filterGenre(genre, element){
     renderBuku(hasil);
 }
 
+function showToast(pesan, warna = "bg-green-600") {
+    const toast = document.getElementById("toast");
+    toast.textContent = pesan;
+    toast.className = `fixed top-5 right-5 text-white px-5 py-3 rounded-lg shadow-lg z-50 ${warna}`;
+    toast.classList.remove("hidden");
+
+    setTimeout(() => {
+        toast.classList.add("hidden");
+    }, 2500);
+}
 // Search Multi Keyword
 document.getElementById("search")
 .addEventListener("keyup", function () {
@@ -136,6 +146,9 @@ function tambahKeranjang(id) {
         document.getElementById("cart-count")
             .textContent = jumlahKeranjang;
 
+        showToast(
+            `"${buku.judul_buku}" berhasil ditambahkan ke keranjang!`
+        );
         renderBuku(
             genreAktif === "Semua"
                 ? bukuData
@@ -146,9 +159,10 @@ function tambahKeranjang(id) {
 
     } else {
 
-        alert(
-            "Maaf, stok buku habis."
-        );
+        showToast(
+            "stok Buku Habis!", 
+            "bg-red-600"
+        )
 
     }
 }
