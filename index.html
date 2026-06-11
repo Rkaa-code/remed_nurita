@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<script src="buku-data.js"></script>
+<title>Katalog Toko Buku Online</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+
+<!-- Navbar -->
+<nav class="bg-indigo-800 text-white p-4 flex justify-between items-center">
+
+    <h1 class="text-2xl font-bold">
+        Nurita Book Store
+    </h1>
+
+    <div class="font-semibold">
+        🛒 Keranjang:
+        <span id="cart-count">0</span>
+    </div>
+
+</nav>
+
+<div class="flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 min-h-screen bg-white shadow-lg p-5">
+
+        <h2 class="font-bold text-lg mb-4">
+            Genre Buku
+        </h2>
+
+        <div class="space-y-2">
+
+            <button onclick="filterGenre('Semua', this)"
+                class="genre-btn active w-full p-2 rounded">
+                Semua Buku
+            </button>
+
+            <button onclick="filterGenre('Pelajaran & UTBK', this)"
+                class="genre-btn w-full p-2 rounded">
+                Pelajaran & UTBK
+            </button>
+
+            <button onclick="filterGenre('Novel & Fiksi', this)"
+                class="genre-btn w-full p-2 rounded">
+                Novel & Fiksi
+            </button>
+
+            <button onclick="filterGenre('Komik & Manga', this)"
+                class="genre-btn w-full p-2 rounded">
+                Komik & Manga
+            </button>
+
+            <button onclick="filterGenre('Self Improvement', this)"
+                class="genre-btn w-full p-2 rounded">
+                Self Improvement
+            </button>
+
+            <button onclick="filterGenre('Buku Anak', this)"
+                class="genre-btn w-full p-2 rounded">
+                Buku Anak
+            </button>
+
+
+        </div>
+
+    </aside>
+
+    <!-- Content -->
+    <main class="flex-1 p-6">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Cari judul, penulis, atau penerbit..."
+            class="w-full border p-3 rounded-lg mb-6"
+        >
+
+        <div
+            id="buku-container"
+            class="grid md:grid-cols-2 lg:grid-cols-4 gap-5"
+        >
+        </div>
+
+    </main>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

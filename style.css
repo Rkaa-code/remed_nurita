@@ -1,0 +1,14 @@
+
+.genre-btn{
+    background:#e5e7eb;
+    transition:0.3s;
+}
+
+.genre-btn:hover{
+    background:#c7d2fe;
+}
+
+.genre-btn.active{
+    background:#4f46e5;
+    color:white;
+}
